@@ -672,7 +672,7 @@ impl TestValidatorGenesis {
         mint_address: Pubkey,
         socket_addr_space: SocketAddrSpace,
     ) -> Result<TestValidator, Box<dyn std::error::Error>> {
-        self.start_with_mint_address_and_geyser_plugin_rpc(mint_address, socket_addr_space, None)
+        self.start_with_mint_address_and_geyser_plugin_rpc(mint_address, socket_addr_space, None, true)
     }
 
     /// Start a test validator with the address of the mint account that will receive tokens
@@ -684,6 +684,7 @@ impl TestValidatorGenesis {
         mint_address: Pubkey,
         socket_addr_space: SocketAddrSpace,
         rpc_to_plugin_manager_receiver: Option<Receiver<GeyserPluginManagerRequest>>,
+        await_nonzero_fees: bool,
     ) -> Result<TestValidator, Box<dyn std::error::Error>> {
         TestValidator::start(
             mint_address,
@@ -697,7 +698,10 @@ impl TestValidatorGenesis {
                 .enable_time()
                 .build()
                 .unwrap();
-            runtime.block_on(test_validator.wait_for_nonzero_fees());
+
+            if await_nonzero_fees {
+                runtime.block_on(test_validator.wait_for_nonzero_fees());
+            }
         })
     }
 
