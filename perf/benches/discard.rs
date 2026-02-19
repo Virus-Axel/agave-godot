@@ -3,10 +3,6 @@ use {
     solana_perf::{discard::discard_batches_randomly, packet::to_packet_batches, test_tx::test_tx},
 };
 
-#[cfg(not(any(target_env = "msvc", target_os = "freebsd")))]
-#[global_allocator]
-static GLOBAL: jemallocator::Jemalloc = jemallocator::Jemalloc;
-
 const NUM: usize = 1000;
 
 fn bench_discard(b: &mut Bencher) {

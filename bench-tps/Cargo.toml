@@ -73,9 +73,6 @@ solana-version = { workspace = true }
 spl-instruction-padding-interface = { version = "=1.0.0" }
 thiserror = { workspace = true }
 
-[target.'cfg(not(any(target_env = "msvc", target_os = "freebsd")))'.dependencies]
-jemallocator = { workspace = true }
-
 [dev-dependencies]
 agave-feature-set = { workspace = true }
 serial_test = { workspace = true }
